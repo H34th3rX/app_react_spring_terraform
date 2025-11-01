@@ -1,0 +1,27 @@
+{"properties": [
+  {
+    "name": "jwt.secret",
+    "type": "java.lang.String",
+    "description": "A description for 'jwt.secret'"
+  },
+  {
+    "name": "jwt.expiration",
+    "type": "java.lang.String",
+    "description": "A description for 'jwt.expiration'"
+  },
+  {
+    "name": "app.base.ip",
+    "type": "java.lang.String",
+    "description": "A description for 'app.base.ip'"
+  },
+  {
+    "name": "app.base.url",
+    "type": "java.lang.String",
+    "description": "A description for 'app.base.url'"
+  },
+  {
+    "name": "app.uploads.base-url",
+    "type": "java.lang.String",
+    "description": "A description for 'app.uploads.base-url'"
+  }
+]}

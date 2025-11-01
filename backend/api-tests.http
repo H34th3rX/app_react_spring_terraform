@@ -1,0 +1,54 @@
+### Variables
+@baseUrl = http://localhost:8080/api
+@token = 
+
+### 1. Login - Obtener token
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "juan@example.com",
+  "password": "123456"
+}
+
+### 2. Listar todos los usuarios
+GET {{baseUrl}}/users
+
+### 3. Obtener un usuario específico
+GET {{baseUrl}}/users/1
+
+### 4. Crear nuevo usuario
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "Nuevo Usuario",
+  "email": "nuevo@example.com",
+  "password": "123456",
+  "imageUrl": "https://i.pravatar.cc/150?img=20"
+}
+
+### 5. Actualizar usuario
+PUT {{baseUrl}}/users/1
+Content-Type: application/json
+
+{
+  "name": "Juan Pérez Actualizado",
+  "email": "juan@example.com",
+  "password": "123456",
+  "imageUrl": "https://i.pravatar.cc/150?img=1"
+}
+
+### 6. Eliminar usuario
+DELETE {{baseUrl}}/users/5
+
+### 7. Registro de nuevo usuario
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Usuario Registrado",
+  "email": "registro@example.com",
+  "password": "123456",
+  "imageUrl": "https://i.pravatar.cc/150?img=30"
+}

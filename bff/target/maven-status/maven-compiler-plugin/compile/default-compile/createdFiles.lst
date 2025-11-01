@@ -1,0 +1,4 @@
+com\headev\bff\BffApplication.class
+com\headev\bff\controller\EmailController.class
+com\headev\bff\dto\EmailRequest.class
+com\headev\bff\service\SnsService.class

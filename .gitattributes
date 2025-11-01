@@ -1,0 +1,10 @@
+.terraform/
+*.exe
+*.zip
+*.tfstate
+*.tfstate.backup
+node_modules/
+target/
+build/
+dist/
+.env
