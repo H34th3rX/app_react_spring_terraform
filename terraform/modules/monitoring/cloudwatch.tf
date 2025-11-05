@@ -1,3 +1,4 @@
+# CLOUDWATCH MONITORING
 resource "aws_cloudwatch_dashboard" "main" {
   dashboard_name = "${var.project_name}-${var.environment}-dashboard"
 
@@ -80,7 +81,7 @@ resource "aws_cloudwatch_dashboard" "main" {
     ]
   })
 }
-
+# Alarma: Errores 5XX en API Gateway
 resource "aws_cloudwatch_metric_alarm" "api_gateway_5xx" {
   alarm_name          = "${var.project_name}-${var.environment}-api-5xx-errors"
   comparison_operator = "GreaterThanThreshold"
@@ -103,7 +104,7 @@ resource "aws_cloudwatch_metric_alarm" "api_gateway_5xx" {
     Environment = var.environment
   }
 }
-
+# Alarma: Errores de lambda
 resource "aws_cloudwatch_metric_alarm" "lambda_errors" {
   alarm_name          = "${var.project_name}-${var.environment}-lambda-errors"
   comparison_operator = "GreaterThanThreshold"
@@ -126,7 +127,7 @@ resource "aws_cloudwatch_metric_alarm" "lambda_errors" {
     Environment = var.environment
   }
 }
-
+# Alarma: Throttling en Lambda
 resource "aws_cloudwatch_metric_alarm" "lambda_throttles" {
   alarm_name          = "${var.project_name}-${var.environment}-lambda-throttles"
   comparison_operator = "GreaterThanThreshold"

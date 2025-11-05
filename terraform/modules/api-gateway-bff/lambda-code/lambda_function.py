@@ -8,7 +8,8 @@ logger.setLevel(logging.INFO)
 
 sns_client = boto3.client('sns')
 SNS_TOPIC_ARN = os.environ.get('SNS_TOPIC_ARN')
-
+#HEALTH CHECK
+#https://2jza0o4ei6.execute-api.us-east-1.amazonaws.com/dev/notify/health
 def lambda_handler(event, context):
     logger.info(f"Evento recibido: {json.dumps(event)}")
     

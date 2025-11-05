@@ -86,6 +86,7 @@ resource "aws_iam_role_policy_attachment" "api_gateway_cloudwatch" {
 resource "aws_api_gateway_account" "main" {
   cloudwatch_role_arn = aws_iam_role.api_gateway_cloudwatch.arn
 }
+# LAMBDA FUNCTION (Target/Backend)
 resource "aws_lambda_function" "bff" {
   filename         = data.archive_file.lambda_bff.output_path
   function_name    = "${var.project_name}-${var.environment}-bff"
@@ -109,13 +110,14 @@ resource "aws_lambda_function" "bff" {
     Environment = var.environment
   }
 }
-
+#AUTO SCALING (Concurrency) Lambda escala auto sin configuracion adicional
 resource "aws_lambda_function_event_invoke_config" "bff" {
   function_name = aws_lambda_function.bff.function_name
   
   maximum_retry_attempts = 0
 }
 
+#API gateway para reemplazo del alb
 resource "aws_api_gateway_rest_api" "bff_api" {
   name        = "${var.project_name}-${var.environment}-bff-api"
   description = "API Gateway para BFF con Auto Scaling"
@@ -196,14 +198,15 @@ resource "aws_api_gateway_stage" "bff" {
   }
 }
 
+#THROTTLING (Rate Limiting)
 resource "aws_api_gateway_method_settings" "bff" {
   rest_api_id = aws_api_gateway_rest_api.bff_api.id
   stage_name  = aws_api_gateway_stage.bff.stage_name
   method_path = "*/*"
 
   settings {
-    throttling_burst_limit = 100
-    throttling_rate_limit  = 50
+    throttling_burst_limit = 100 #ampliacion
+    throttling_rate_limit  = 50 #Tasa
     logging_level          = "INFO"
     data_trace_enabled     = true
     metrics_enabled        = true

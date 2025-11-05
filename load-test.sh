@@ -23,3 +23,6 @@ wait
 
 echo ""
 echo "Prueba completada"
+
+#para correr (en git bash e.e)
+#bash load-test.sh
