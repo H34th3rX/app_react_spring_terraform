@@ -4,7 +4,7 @@ const GLOBAL_CONFIG = {
   BFF_BASE_URL: 'https://2jza0o4ei6.execute-api.us-east-1.amazonaws.com/dev',
   
   // Backend local
-  BASE_IP: '192.168.101.76',
+  BASE_IP: '172.20.10.2',
   
   // URLs automáticas
   get BACKEND_URL() {

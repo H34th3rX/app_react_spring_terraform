@@ -48,6 +48,14 @@ resource "aws_iam_role_policy" "lambda_policy" {
           "sqs:GetQueueUrl"
         ]
         Resource = aws_sqs_queue.email_queue.arn
+      },
+      {
+        Effect = "Allow"
+        Action = [
+          "ses:SendEmail",
+          "ses:SendRawEmail"
+        ]
+        Resource = "*"
       }
     ]
   })

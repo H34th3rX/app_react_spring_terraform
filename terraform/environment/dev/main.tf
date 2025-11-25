@@ -38,6 +38,17 @@ module "api_gateway_bff" {
   sns_topic_arn = module.email_service.sns_topic_arn
 }
 
+module "eventbridge_scheduler" {
+  source = "../../modules/eventbridge-scheduler"
+  
+  project_name         = var.project_name
+  environment          = var.environment
+  lambda_function_name = module.email_service.lambda_function_name
+  lambda_function_arn  = module.email_service.lambda_function_arn
+  schedule_minutes     = var.eventbridge_schedule_minutes
+  test_email           = var.eventbridge_test_email
+}
+
 module "monitoring" {
   source = "../../modules/monitoring"
   

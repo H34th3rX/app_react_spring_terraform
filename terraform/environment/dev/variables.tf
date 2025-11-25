@@ -15,3 +15,15 @@ variable "environment" {
   type        = string
   default     = "dev"
 }
+
+variable "eventbridge_schedule_minutes" {
+  description = "Intervalo en minutos para ejecutar Lambda automáticamente"
+  type        = number
+  default     = 5
+}
+
+variable "eventbridge_test_email" {
+  description = "Email de prueba para envíos automáticos"
+  type        = string
+  default     = "heathertaveras2700@gmail.com"
+}

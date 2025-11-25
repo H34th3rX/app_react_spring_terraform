@@ -28,3 +28,8 @@ output "api_gateway_id" {
   description = "ID del API Gateway"
   value       = aws_api_gateway_rest_api.email_api.id
 }
+
+output "lambda_function_arn" {
+  description = "ARN de la función Lambda de email"
+  value       = aws_lambda_function.email_processor.arn
+}

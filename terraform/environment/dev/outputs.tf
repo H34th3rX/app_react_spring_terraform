@@ -40,3 +40,18 @@ output "frontend_config" {
     bff_url = module.api_gateway_bff.api_gateway_url
   }
 }
+
+output "eventbridge_rule_name" {
+  description = "Nombre de la regla de EventBridge"
+  value       = module.eventbridge_scheduler.eventbridge_rule_name
+}
+
+output "eventbridge_schedule" {
+  description = "Programación de EventBridge"
+  value       = module.eventbridge_scheduler.schedule_expression
+}
+
+output "eventbridge_info" {
+  description = "Información de EventBridge"
+  value       = module.eventbridge_scheduler.next_execution_info
+}
